@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ckb">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بۆ تۆیە! ✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(45deg, #ff9a9e, #fad0c4); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .love-card { background: rgba(255, 255, 255, 0.95); padding: 40px; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); text-align: center; width: 90%; max-width: 400px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        
+        /* جیاکردنەوەی بەشەکان */
+        .input-section { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #ffb3c6; }
+        .message-section { display: none; } /* سەرەتا نامەکان دیار نابن */
+        
+        input { padding: 12px; border-radius: 10px; border: 1px solid #ffb3c6; width: 80%; margin-bottom: 10px; }
+        .btn-magic { background-color: #ff0844; color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; transition: 0.3s; }
+        .message-text { font-size: 1.4em; color: #d63384; min-height: 80px; margin: 20px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="love-card">
+        <!-- بەشی یەکەم: وەرگرتنی ناو -->
+        <div id="inputSection" class="input-section">
+            <h2>سڵاو! ناوت چییە؟ 🌸</h2>
+            <input type="text" id="userName" placeholder="ناوت بنووسە...">
+            <br>
+            <button class="btn-magic" onclick="showMessages()">بەخێربێیت</button>
+        </div>
+
+        <!-- بەشی دووەم: نامەکان (سەرەتا شاراوەیە) -->
+        <div id="messageSection" class="message-section">
+            <h1 id="welcomeTitle"></h1>
+            <p class="message-text" id="message">تۆ جوانترین ڕێکەوتی ژیانمی. ❤️</p>
+            <button class="btn-magic" onclick="nextMessage()">نامەیەکی تر 💌</button>
+        </div>
+    </div>
+
+    <audio id="loveSong" loop>
+        <source src="kxx.mp4"audio/mpeg">
+    </audio>
+
+    <script>
+        const messages = ["تۆ جوانترین ڕێکەوتی ژیانمی. ❤️", "هەموو ڕۆژێک خۆشمدەوێیت. 😍", "پێکەنینەکەت هۆکاری دڵخۆشی منە. 🌸", "تۆ باشترین هاوڕێمی. 🪼"];
+        let index = 0;
+
+        function showMessages() {
+            let name = document.getElementById("userName").value;
+            if(name === "") { alert("تکایە ناوەکەت بنووسە!"); return; }
+            
+            document.getElementById("inputSection").style.display = "none";
+            document.getElementById("messageSection").style.display = "block";
+            document.getElementById("welcomeTitle").innerText = "سڵاو " + name + " گیان! ✨";
+            
+            document.getElementById("loveSong").play();
+        }
+
+        function nextMessage() {
+            index = (index + 1) % messages.length;
+            document.getElementById("message").innerText = messages[index];
+            confetti({ particleCount: 80, spread: 60, origin: { y: 0.7 }, shapes: ['heart'] });
+        }
+    </script>
+</body>
+</html>
